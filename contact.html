@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>CONTACT</title>
+
+<style>
+
+@font-face {
+  font-family: 'April';
+  src: url('April.ttf') format('truetype');
+}
+
+
+body {
+    background-color: #d1dee6;
+   font-family: 'April', Calibri, sans-serif;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.navtab ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #183350;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+}
+
+.navtab li {
+    float: right;
+}
+
+.navtab li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.navtab li a:hover {
+    background-color: pink;
+}
+
+.navtab .active {
+    background-color: #912649;
+}
+
+.navtab .out {
+    background-color: #406093;
+}
+
+.account-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 10px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    padding: 10px;
+    min-width: 180px;
+    z-index: 1000;
+}
+.account-dropdown .account-name {
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.account-dropdown button {
+    width: 100%;
+    padding: 8px;
+    background-color: #912649;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.account-dropdown button:hover {
+    background-color: #9d3e5d;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+.modal.show {
+    display: flex;
+}
+.modal-content {
+    position: relative;
+    width: 350px;
+    max-width: 90%;
+    border-radius: 10px;
+    background-color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+.modal-content button {
+    cursor: pointer;
+}
+
+/* ______________________CONTENT______________________ */
+
+.contact {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 40px;
+  background-color: #a5cce1;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.contact h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 36px;
+  color: black;
+}
+
+.contact p {
+  text-align: center;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  margin-bottom: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #0077cc;
+}
+
+.contact-form button {
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #BC5A94;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #F31559;
+}
+
+.contact-info {
+  margin-top: 30px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.contact-info a {
+  color: #0077cc;
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<!-------------------------NAVIGATION ------------------------->
+<div class="navtab">
+<ul>
+	<li><a class="out">Account</a></li>
+        <li><a class="active" href="Contact.html">Contact</a></li>
+	<li><a href="FAQ.html">FAQs</a></li>
+	<li><a href="About.html">About</a></li>
+	<li><a href="catalog.html">Catalog</a></li>
+	<li><a href="home.html">Home</a></li>
+</ul>
+</div>
+
+<!-------------------------ACCOUNT ------------------------->
+<div id="accountDropdown" class="account-dropdown">
+  <div class="account-name">Danica Abanggan</div>
+  <button id="logoutBtnSmall">Log Out</button>
+</div>
+
+<div id="logoutModal" class="modal">
+  <div class="modal-content">
+    <div style="font-size:20px;font-weight:bold;margin:20px 0;">Are you sure you want to log out?</div>
+    <div style="display:flex;justify-content:space-around;margin-bottom:20px;">
+      <button id="confirmLogoutBtn" style="padding:10px 20px;background-color:#912649;color:white;border:none;border-radius:5px;">Yes</button>
+      <button id="cancelLogoutBtn" style="padding:10px 20px;background-color:#ccc;color:#333;border:none;border-radius:5px;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-------------------------CONTENT ------------------------->
+
+<div class="contact">
+  <h2>Contact Us</h2>
+  <p>Have questions about finding your perfect match? Send us your inquiries—we’re here to help</p>
+
+  <form class="contact-form">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+
+  <div class="contact-info">
+    <p>Email: <a href="mailto:danica.abanggan1@gmail.com">boyfriendforrent2026@gmail.com</a></p>
+    <p>Phone: 09123456789</p>
+  </div>
+</div>
+
+<script>
+const accountTab = document.querySelector(".navtab .out");
+const accountDropdown = document.getElementById("accountDropdown");
+const logoutBtnSmall = document.getElementById("logoutBtnSmall");
+const logoutModal = document.getElementById("logoutModal");
+const confirmLogoutBtn = document.getElementById("confirmLogoutBtn");
+const cancelLogoutBtn = document.getElementById("cancelLogoutBtn");
+
+accountTab.addEventListener("click", (e) => {
+    e.stopPropagation();
+    accountDropdown.style.display = accountDropdown.style.display === "block" ? "none" : "block";
+});
+
+logoutBtnSmall.addEventListener("click", () => {
+    accountDropdown.style.display = "none";
+    logoutModal.classList.add("show");
+});
+
+confirmLogoutBtn.addEventListener("click", () => {
+    window.location.href = "index.html"; });
+cancelLogoutBtn.addEventListener("click", () => {
+    logoutModal.classList.remove("show");
+});
+
+window.addEventListener("click", (e) => {
+    if (e.target === logoutModal) {
+        logoutModal.classList.remove("show");
+    }
+});
+
+document.addEventListener("click", (e) => {
+    if (!accountDropdown.contains(e.target) && e.target !== accountTab) {
+        accountDropdown.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>

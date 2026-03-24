@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalog</title>
+    <style>
+        /* =========================================
+           1. CONFIGURATION & ASSETS
+           ========================================= */
+        :root {
+            --primary-color: #1a1a1a;
+            --navy-blue: #183350;
+            --accent-color: #c79c2f;
+            --bg-color: #A2D2FF;
+            --text-color: #555555;
+            --white: #ffffff;
+            --baby-blue: #B4E4FF;
+            --light-blue: #E0F2FE;
+            --soft-blue: #A5D8FF;
+            --logout-red: #912649;
+            --font-heading: 'April';
+        }
+
+        @font-face {
+            font-family: 'April';
+            src: url('April.ttf');
+        }
+
+        /* =========================================
+           2. GLOBAL STYLES
+           ========================================= */
+        body {
+            background-color: var(--bg-color);
+            font-family: var(--font-heading), Calibri, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* _____________________NAVIGATION_____________________ */
+        .navtab ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: var(--navy-blue);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navtab li { float: right; }
+        .navtab li a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+        .navtab li a:hover { background-color: pink; color: #333; }
+        .navtab .active { background-color: var(--logout-red); }
+        .navtab .out { background-color: #406093; }
+
+        /* _____________________ACCOUNT DROPDOWN_____________________ */
+        .account-dropdown {
+            display: none;
+            position: fixed;
+            top: 50px;
+            right: 10px;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            padding: 10px;
+            min-width: 180px;
+            z-index: 2000;
+        }
+        .account-dropdown .account-name {
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+            color: var(--navy-blue);
+        }
+        .account-dropdown button {
+            width: 100%;
+            padding: 8px;
+            background-color: var(--logout-red);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .account-dropdown button:hover { background-color: #b0305a; }
+
+        /* =========================================
+           3. COLLECTION SECTION
+           ========================================= */
+        .collection {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            color: #777;
+            margin-bottom: 60px;
+            font-style: italic;
+            font-family: var(--font-heading);
+        }
+
+		.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 100px;
+    margin-bottom: 50px;
+}
+
+		.product-grid:last-child {
+			margin-bottom: 0; /* ADD THIS */
+		}	
+
+        /* =========================================
+           4. PRODUCT CARDS (FROM PREVIOUS)
+           ========================================= */
+        .product-card {
+    background: linear-gradient(135deg, #cee3f5 0%, #e3f2fd 100%);
+    width: 100%;         
+    max-width: none;      
+    margin: 0;           
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    padding: 20px;
+}
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+
+        .perfume-img {
+            width: 100%;
+            height: 320px;
+            background-color: #f0f0f0;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .perfume-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .perfume-img img {
+            transform: scale(1.05);
+        }
+
+        .product-name {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .product-notes {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+		
+        .product-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            margin-top: 10px;
+        }
+
+        .product-rating .star {
+            font-size: 1.4rem;
+            color: #ddd;
+            transition: color 0.2s ease;
+        }
+
+        .product-rating .star.filled {
+            color: var(--accent-color);
+        }
+
+        .rating-count {
+            font-size: 0.9rem;
+            color: #888;
+            margin-left: 8px;
+            font-weight: 500;
+        }
+
+        /* =========================================
+           5. MODAL OVERLAY & CONTAINER (FROM PREVIOUS)
+           ========================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .modal {
+            background: #ccdceb;
+            width: 85vw;
+            height: 85vh;
+            max-width: 1500px;
+            max-height: 950px;
+            border-radius: 25px;
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.5);
+            gap: 40px;
+            padding: 40px;
+        }
+
+        /* =========================================
+           6. PHOTO CAROUSEL (FROM PREVIOUS)
+           ========================================= */
+        .photo-carousel {
+            flex: 0 0 45%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+		
+        .cta-section {
+            border-top: none;
+            padding-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .carousel-images {
+            height: 70%;
+            width: 100%;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .carousel-images img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .carousel-images img.active {
+            opacity: 1;
+        }
+
+        .carousel-nav {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .carousel-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            background: var(--white);
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .carousel-indicators {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #80c3ff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: #80c3ff;
+            transform: scale(1.2);
+        }
+
+        /* =========================================
+           7. USER INFO (FROM PREVIOUS)
+           ========================================= */
+        .user-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding-right: 20px;
+            gap: 20px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e3f2fd 100%);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: inset 0 2px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .user-name {
+            font-size: 3.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0;
+            line-height: 1.2;
+            font-family: var(--font-heading);
+        }
+
+        .user-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            font-size: 1.1rem;
+        }
+
+        .detail-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .detail-item:hover {
+            border-color: #366E9C;
+            transform: translateY(-2px);
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .user-description {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 0;
+            font-style: italic;
+        }
+
+        /* =========================================
+           COMMENTS SECTION (FROM PREVIOUS)
+           ========================================= */
+        .comments-section {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .comments-header {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .comment {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 20px;
+            border-left: 4px solid #366E9C;
+            display: flex;
+            gap: 20px;
+        }
+
+        .comment-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #366E9C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        .comment-date {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .comment-text {
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        /* =========================================
+           SERVICES MODAL - FULL VERSION (FROM PREVIOUS)
+           ========================================= */
+        .services-modal {
+            background: linear-gradient(135deg, var(--baby-blue) 0%, var(--light-blue) 100%);
+            width: 90vw;
+            max-width: 900px;
+            height: 80vh;
+            max-height: 700px;
+            border-radius: 30px;
+            padding: 50px;
+            position: relative;
+            box-shadow: 0 40px 120px rgba(0,0,0,0.3);
+            overflow-y: auto;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .services-title {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-family: var(--font-heading);
+        }
+
+        .services-subtitle {
+            font-size: 1.2rem;
+            color: #555;
+            font-style: italic;
+            font-family: var(--font-heading);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 30px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #366E9C;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card.selected {
+            border-color: #366E9C;
+            box-shadow: 0 20px 60px #366E9C;
+        }
+
+        .service-card.selected::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            box-shadow: 0 15px 50px #366E9C;
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        .service-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-family: var(--font-heading);
+        }
+
+        .service-price {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+		.services-summary {
+			background: rgba(255,255,255,0.8);
+			backdrop-filter: blur(20px);
+			border-radius: 20px;
+			padding: 30px;
+			border: 2px solid rgba(255,255,255,0.3);
+			text-align: center;
+			z-index: 5;               
+			position: relative;       
+		}
+
+        .summary-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-family: var(--font-heading);
+        }
+
+        .selected-services {
+            margin-bottom: 20px;
+        }
+
+        .selected-item {
+            display: inline-block;
+            background: var(--soft-blue);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 25px;
+            margin: 5px 8px 5px 0;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .total-price {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-top: 15px;
+        }
+
+		.confirm-btn {
+			background: linear-gradient(135deg, #183350, #2a4a6e);
+			color: var(--white);
+			border: none;
+			padding: 18px 60px;
+			font-size: 1.3rem;
+			font-weight: bold;
+			border-radius: 30px;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			text-transform: uppercase;
+			letter-spacing: 1.5px;
+			box-shadow: 0 8px 25px rgba(24,51,80,0.4);
+			width: 100%;
+			margin-top: 20px;
+			font-family: var(--font-heading);
+		}
+
+		.confirm-btn:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 12px 35px rgba(24,51,80,0.6);
+		}
+				
+				/* =========================================
+		   CALENDAR STYLES
+		   ========================================= */
+		.calendar-container {
+			background: rgba(255,255,255,0.95);
+			backdrop-filter: blur(20px);
+			border-radius: 25px;
+			padding: 30px;
+			border: 2px solid rgba(255,255,255,0.4);
+			margin-bottom: 30px;
+			box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+			position: relative;        /* ADD THIS */
+			z-index: 10;              /* ADD THIS */
+		}
+
+		.calendar-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 25px;
+		}
+
+		.calendar-title {
+			font-size: 1.6rem;
+			font-weight: bold;
+			color: var(--primary-color);
+			font-family: var(--font-heading);
+		}
+
+		.calendar-nav {
+			display: flex;
+			gap: 12px;
+		}
+
+		.nav-btn {
+			width: 45px;
+			height: 45px;
+			border-radius: 50%;
+			border: none;
+			background: var(--accent-color);
+			color: white;
+			font-size: 18px;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.nav-btn:hover {
+			transform: scale(1.1);
+			box-shadow: 0 8px 25px rgba(199,156,47,0.4);
+		}
+
+		.calendar-grid {
+			display: grid;
+			grid-template-columns: repeat(7, 1fr);
+			gap: 8px;
+			text-align: center;
+		}
+
+		.day-header {
+			font-weight: 600;
+			color: #666;
+			font-size: 0.95rem;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+
+		.day-cell {
+			aspect-ratio: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 15px;
+			cursor: pointer;
+			font-weight: 500;
+			font-size: 1rem;
+			transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+			border: 2px solid transparent;
+			position: relative;
+			background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+		}
+
+		.day-cell:hover {
+			transform: scale(1.1);
+			box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+			border-color: var(--accent-color);
+		}
+
+		.day-cell.not-valid {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+		.day-cell.selected {
+			background: linear-gradient(135deg, var(--accent-color), #b8942f);
+			color: white;
+			box-shadow: 0 15px 40px rgba(199,156,47,0.4);
+			transform: scale(1.15);
+			border-color: white;
+		}
+
+		.day-cell.today {
+			background: linear-gradient(135deg, #366E9C, #4a8bc2);
+			color: white;
+			font-weight: bold;
+		}
+
+		.other-month {
+    background: red !important;
+    color: white !important;
+}
+
+		.selected-date-display {
+			background: var(--soft-blue);
+			color: var(--primary-color);
+			padding: 15px 25px;
+			border-radius: 20px;
+			text-align: center;
+			font-weight: bold;
+			margin-top: 20px;
+			font-family: var(--font-heading);
+		}
+
+		.selected-date-display.empty {
+			background: rgba(248,249,250,0.6);
+			color: #888;
+		}
+
+        /* =========================================
+           CONTROLS & CLOSE BUTTON
+           ========================================= */
+        .cta-btn {
+                       background: #183350;
+            color: var(--white);
+            border: none;
+            padding: 18px 60px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: none;
+            width: 100%;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px #183350;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #666;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 1;
+            background: rgba(255,255,255,0.9);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #333;
+            background: var(--white);
+            transform: scale(1.1);
+        }
+
+        /* LOGOUT MODAL SPECIFIC */
+        .logout-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 350px;
+        }
+        .logout-btns { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+        .btn-yes { padding: 10px 25px; background: var(--logout-red); color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .btn-no { padding: 10px 25px; background: #ccc; border: none; border-radius: 5px; cursor: pointer; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .modal {
+                flex-direction: column;
+                width: 95vw;
+                height: 92vh;
+                padding: 30px;
+                gap: 25px;
+            }
+            
+            .photo-carousel {
+                flex: none;
+                height: 40%;
+            }
+            
+            .services-modal {
+                width: 95vw;
+                height: 90vh;
+                padding: 30px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVIGATION -->
+    <div class="navtab">
+        <ul>
+            <li><a class="out" id="accountTab">Account</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="FAQ.html">FAQs</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="catalog.html" class="active">Catalog</a></li>
+            <li><a href="home.html">Home</a></li>
+        </ul>
+    </div>
+
+    <!-- ACCOUNT DROPDOWN -->
+    <div id="accountDropdown" class="account-dropdown">
+        <div class="account-name">Danica Abanggan</div>
+        <button id="logoutBtnSmall">Log Out</button>
+    </div>
+
+    <!-- LOGOUT MODAL -->
+    <div id="logoutModal" class="modal-overlay">
+        <div class="logout-content">
+            <h3 style="margin-top:0">Log Out</h3>
+            <p>Are you sure you want to log out, Danica?</p>
+            <div class="logout-btns">
+                <button class="btn-yes" onclick="window.location.href='index.html'">Yes</button>
+                <button class="btn-no" onclick="closeLogout()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COLLECTION SECTION (FULL CARDS) -->
+    <section id="collection" class="collection">
+        <h1 class="section-title">Find Your Perfect Match!</h1>
+        <p class="section-subtitle"><i>Why wait for a boyfriend when you can rent it?</i></p>
+		
+		<!-- ROW 1 -->
+        <div class="product-grid">
+            <!-- Man 1 -->
+            <div class="product-card" onclick="openCartModal(1)">
+                <div class="perfume-img">
+                    <img src="LIBATON N1P1.jpg" alt="Profile 1">
+                </div>
+                <h3 class="product-name">Ethan Cruz</h3>
+                <p class="product-notes">A thoughtful and easygoing young man who loves nature and cozy afternoons.</p>
+				
+                <div class="product-rating">
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star filled">★</span>
+                    <span class="star">★</span>
+                    <span class="rating-count">(127)</span>
+                </div>
+            </div>
+			
+			<!-- Man 2 -->
+<div class="product-card" onclick="openCartModal(2)">
+    <div class="perfume-img">
+        <img src="LIBATON N2P1.jpg" alt="Profile 2">
+    </div>
+    <h3 class="product-name">Lucas Reyes</h3>
+    <p class="product-notes">A creative and outgoing person who loves photography, with a friendly and confident vibe.</p>
+    
+    <div class="product-rating">
+        <span class="star filled">★</span>
+        <span class="star filled">★</span>
+        <span class="star filled">★</span>
+        <span class="star filled">★</span>
+        <span class="star filled">★</span>
+        <span class="rating-count">(89)</span>
+    </div>
+</div>
+
+			<!-- Man 3 -->
+<div class="product-card" onclick="openCartModal(3)">
+    <div class="perfume-img">
+        <img src="MARTIN N3P1.jpg" alt="Profile 3">
+    </div>
+    <h3 class="product-name">Daniel Park</h3>
+    <p class="product-notes">A stylish and artistic individual with a calm, smart vibe who enjoys expressing himself through photos.</p>
+    
+    <div class="product-rating">
+        <span class="star filled">★</span>
+        <span class="star filled">★</span>
+        <span class="star filled">★</span>
+        <span class="star filled">★</span>
+        <span class="star filled">★</span>
+        <span class="rating-count">(89)</span>
+    </div>
+</div>
+
+					
+        </div>
+		
+		<!-- ROW 2 -->
+		<div class="product-grid">
+
+<!-- Man 4 -->
+<div class="product-card" onclick="openCartModal(4)">
+    <div class="perfume-img">
+        <img src="MARTIN N4P1.jpg" alt="Profile 4">
+    </div>
+    <h3 class="product-name">Elias Valen</h3>
+    <p class="product-notes">Elias is calm, attentive, and naturally charming—a great listener who makes others feel heard, bringing a warm and reassuring presence.</p>
+    
+    <div class="product-rating">
+        <span class="star filled">★</span>
+        <span class="star filled">★</span>
+        <span class="star filled">★</span>
+        <span class="star filled">★</span>
+        <span class="star filled">★</span>
+        <span class="rating-count">(89)</span>
+    </div>
+</div>
+
+
+    <!-- Man 5 -->
+    <div class="product-card" onclick="openCartModal(5)">
+        <div class="perfume-img"><img src="LIBATON N5P1.jpg" alt="Profile 5"></div>
+        <h3 class="product-name">Marcus Hale</h3>
+        <p class="product-notes">Marcus is confident and composed, a reliable and protective presence who handles any situation with ease while staying attentive and reassuring.</p>
+        <div class="product-rating">
+            <span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star">★</span>
+            <span class="rating-count">(127)</span>
+        </div>
+    </div>
+
+    <!-- Man 6 -->
+    <div class="product-card" onclick="openCartModal(6)">
+        <div class="perfume-img"><img src="MARTIN N6P1.jpg" alt="Profile 6"></div>
+        <h3 class="product-name">Lucien Laurent</h3>
+        <p class="product-notes">Composed and efficient, a thoughtful and ambitious decision-maker who makes others feel valued.</p>
+        <div class="product-rating">
+            <span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+            <span class="rating-count">(89)</span>
+        </div>
+    </div>
+
+    
+</div>
+
+		<!-- ROW 3-->
+<div class="product-grid">
+
+<!-- Man 7 -->
+    <div class="product-card" onclick="openCartModal(7)">
+        <div class="perfume-img"><img src="ABANGGAN N7P1.jpg" alt="Profile 7"></div>
+        <h3 class="product-name">Dominic Arlo</h3>
+        <p class="product-notes">Quiet and intelligent software engineer who enjoys solving complex problems and values a simple, peaceful life..</p>
+        <div class="product-rating">
+            <span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star">★</span>
+            <span class="rating-count">(156)</span>
+        </div>
+    </div>
+
+    <!-- Man 8 -->
+    <div class="product-card" onclick="openCartModal(8)">
+        <div class="perfume-img"><img src="ABANGGAN N8P1.jpg" alt="Profile 8"></div>
+        <h3 class="product-name">Byeon Woo-seok</h3>
+        <p class="product-notes">Byeon Woo-seok is a South Korean actor and former model known for his tall physique and charming presence, gaining popularity through dramas like Record of Youth and Lovely Runner.</p>
+        <div class="product-rating">
+            <span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+            <span class="rating-count">(72)</span>
+        </div>
+    </div>
+
+
+    <!-- Man 9 -->
+    <div class="product-card" onclick="openCartModal(9)">
+        <div class="perfume-img"><img src="ANGEL N9P1.jpg" alt="Profile 9"></div>
+        <h3 class="product-name">Kai Hakero</h3>
+        <p class="product-notes">He appears calm and thoughtful, showing an interest in reading and comics.</p>
+        <div class="product-rating">
+            <span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+            <span class="rating-count">(95)</span>
+        </div>
+    </div>
+
+    <!-- Man 10 -->
+    <div class="product-card" onclick="openCartModal(10)">
+        <div class="perfume-img"><img src="ANGEL N10P1.jpg" alt="Profile 10"></div>
+        <h3 class="product-name">Lucas Chen</h3>
+        <p class="product-notes">Photographer for stunning photo dates.</p>
+        <div class="product-rating">
+            <span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star">★</span>
+            <span class="rating-count">(112)</span>
+        </div>
+    </div>
+
+    <!-- Man 11 -->
+    <div class="product-card" onclick="openCartModal(11)">
+        <div class="perfume-img"><img src="TULINAO N11P1.jpg" alt="Profile 11"></div>
+        <h3 class="product-name">Luke Tan</h3>
+        <p class="product-notes">Talented chef for cooking dates.</p>
+        <div class="product-rating">
+            <span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+            <span class="rating-count">(68)</span>
+        </div>
+    </div>
+
+    <!-- Man 12 -->
+    <div class="product-card" onclick="openCartModal(12)">
+        <div class="perfume-img"><img src="TULINAO N12P1.jpg" alt="Profile 12"></div>
+        <h3 class="product-name">Caden Yan</h3>
+        <p class="product-notes">Keeps his body in top shape through regular gym workouts and a healthy lifestyle.</p>
+        <div class="product-rating">
+            <span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star filled">★</span>
+			<span class="star">★</span>
+            <span class="rating-count">(134)</span>
+        </div>
+    </div>
+</div>
+</div>
+    </section>
+
+    <!-- PRODUCT MODAL (FULL VERSION) -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal">
+            <span class="close-btn" onclick="closeCartModal()">×</span>
+            
+            <!-- PHOTO CAROUSEL (LEFT) -->
+            <div class="photo-carousel" id="photoCarousel">
+                <div class="carousel-images" id="carouselImages"></div>
+
+                <div class="carousel-nav">
+                    <button class="carousel-btn" onclick="changePhoto(-1)">‹</button>
+                    <div class="carousel-indicators" id="indicators"></div>
+                    <button class="carousel-btn" onclick="changePhoto(1)">›</button>
+                </div>
+
+                <!-- CTA FIXED POSITION (below image) -->
+                <div class="cta-section">
+                    <button class="cta-btn" onclick="openServicesModal()">Services</button>
+                </div>
+            </div>
+            
+            <!-- USER INFO & COMMENTS (RIGHT) -->
+            <div class="user-info">
+                <h2 class="user-name" id="userName">Name</h2>
+                
+                <div class="user-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Age</div>
+                        <div class="detail-value" id="userAge">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Height</div>
+                        <div class="detail-value" id="userHeight">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Job</div>
+                        <div class="detail-value" id="userJob">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Price</div>
+                        <div class="detail-value user-price" id="userPrice">$0</div>
+                    </div>
+                </div>
+                
+                <p class="user-description" id="userDesc">Description will appear here...</p>
+
+                <!-- OVERALL RATING -->
+                <div style="text-align: center;">
+                    <div class="product-rating">
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="star filled">★</span>
+                        <span class="rating-count">(127)</span>
+                    </div>
+                    <div style="color: #888; font-size: 0.95rem; margin-top: 5px;" id="ratingText">5.0 (127 reviews)</div>
+                </div>
+
+                <!-- COMMENTS SECTION -->
+                <div class="comments-section">
+                    <div class="comments-header">Reviews</div>
+                    <div id="commentsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES MODAL - FULL BABY BLUE DESIGN -->
+    <div class="modal-overlay" id="servicesModal">
+        <div class="services-modal">
+            <span class="close-btn" onclick="closeServicesModal()">×</span>
+            
+            <div class="services-header">
+                <h2 class="services-title">Select The Services</h2>
+                <p class="services-subtitle">Select the activities you'd like to enjoy together!</p>
+            </div>
+
+            <div class="services-grid" id="servicesGrid">
+                <!-- Services will be populated by JavaScript -->
+            </div>
+			
+						<div class="calendar-container" id="calendarContainer">
+    <div class="calendar-header">
+        <button class="nav-btn" onclick="previousMonth()">‹</button>
+        <div class="calendar-title" id="calendarTitle">December 2024</div>
+        <button class="nav-btn" onclick="nextMonth()">›</button>
+    </div>
+    <div class="calendar-grid" id="calendarGrid">
+        <!-- Days headers will be populated by JS -->
+    </div>
+    <div class="selected-date-display empty" id="selectedDateDisplay">
+        Select a date for your booking
+    </div>
+</div>
+
+            <div class="services-summary" id="servicesSummary" style="display: none;">
+                <div class="summary-title">Your Selected Package</div>
+                <div class="selected-services" id="selectedServicesList"></div>
+                <div class="total-price" id="totalPrice">$0</div>
+                <button class="confirm-btn" onclick="confirmBooking()">Confirm Booking?</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT (FULL VERSION) -->
+    <script>
+        let currentProfile = 0;
+        let currentPhotoIndex = 0;
+        let selectedServices = [];
+
+        // Profile data (FULL VERSION)
+ const profiles = {
+    1: {
+        name: "Ethan Cruz", age: "20", height: "5'9\" (175 cm)", job: "N/A", price: "$120",
+        desc: "College student who loves nature and cozy afternoons.",
+        photos: ["LIBATON N1P1.jpg", "LIBATON N1P2.jpg"], overallRating: 4.8, ratingCount: 127,
+        comments: [{author: "Sarah M.", date: "2 days ago", rating: 5, text: "Amazing!"}, {author: "Jessica L.", date: "1 week ago", rating: 4, text: "Great!"}, {author: "Emily R.", date: "3 weeks ago", rating: 5, text: "Perfect!"}]
+    },
+    2: {
+        name: "Lucas Reyes", age: "19", height: "5'8\" (173 cm)", job: "Photography Hobbyist", price: "$150",
+        desc: "Has a friendly and confident aura, especially with his casual style and interest in photography.",
+        photos: ["LIBATON N2P1.jpg", "LIBATON N2P2.jpg"], overallRating: 4.9, ratingCount: 89,
+        comments: [{author: "Mia K.", date: "3 days ago", rating: 5, text: "Incredible!"}, {author: "Sophia T.", date: "5 days ago", rating: 5, text: "Best date!"}, {author: "Ava W.", date: "2 weeks ago", rating: 4, text: "Great vibe!"}]
+    },
+    3: {
+        name: "Daniel Park", age: "21", height: "5'10\" (177 cm)", job: "Content Creator / Student", price: "$140",
+        desc: "A quiet, fashionable guy with a creative eye and a naturally charming presence.",
+        photos: ["MARTIN N3P1.jpg", "MARTIN N3P2.jpg"], overallRating: 4.7, ratingCount: 156,
+        comments: [{author: "Chloe P.", date: "4 days ago", rating: 5, text: "Motivated me!"}, {author: "Lily B.", date: "1 week ago", rating: 5, text: "Charming!"}, {author: "Zoe M.", date: "10 days ago", rating: 4, text: "Great energy!"}]
+    },
+    4: {
+        name: "Elias Valen", age: "24", height: "5'11\" (180 cm)", job: "Artist", price: "$130",
+        desc: "Elias is calm and charming, a thoughtful listener who brings a warm and steady presence.",
+        photos: ["MARTIN N4P1.jpg", "MARTIN N4P2.jpg"], overallRating: 4.6, ratingCount: 72,
+        comments: [{author: "Emma G.", date: "6 days ago", rating: 5, text: "Art perfection!"}, {author: "Olivia S.", date: "2 weeks ago", rating: 4, text: "So creative!"}, {author: "Isabella R.", date: "3 weeks ago", rating: 5, text: "Deep conversations!"}]
+    },
+    5: {
+        name: "Marcus Hale", age: "24", height: "6'1\" (185.42 cm)", job: "Creative Director", price: "$110",
+        desc: "Strong and dependable, confident in any setting while quietly making others feel safe and valued.",
+        photos: ["LIBATON N5P1.jpg", "LIBATON N5P2.jpg"], overallRating: 4.8, ratingCount: 95,
+        comments: [{author: "Grace L.", date: "1 day ago", rating: 5, text: "Uh oh I'm falling inlove!"}, {author: "Hannah D.", date: "4 days ago", rating: 5, text: "So sweet!"}, {author: "Ella F.", date: "1 week ago", rating: 4, text: "Great listener!"}]
+    },
+    6: {
+        name: "Lucien Laurent", age: "26", height: "6'4\" (193.04 cm)", job: "CEO", price: "$130",
+        desc: "Calm and strategic, quietly ambitious and reliable, with a respectful and reassuring presence.",
+        photos: ["MARTIN N6P1.jpg", "MARTIN N6P2.jpg"], overallRating: 4.6, ratingCount: 72,
+        comments: [{author: "Emma G.", date: "6 days ago", rating: 5, text: "Perfection!"}]
+    },
+    7: {
+        name: "Dominic Arlo", age: "28", height: "5'11\" (180 cm)", job: "Software Engineer", price: "$160",
+        desc: "Reserved but highly capable, a thoughtful and reliable tech expert who thrives in calm environments.",
+        photos: ["ABANGGAN N7P1.jpg", "ABANGGAN N7P2.jpg"], overallRating: 4.9, ratingCount: 112,
+        comments: [{author: "Maya J.", date: "2 days ago", rating: 5, text: "Gorgeous photos!"}]
+    },
+    8: {
+        name: "Byeon Woo-seok", age: "34", height: "6'2\" (189 cm)", job: "Actor and Model", price: "$200",
+        desc: "Talented actor and ex-model, admired for his charm, style, and memorable roles in popular K-dramas.",
+        photos: ["ABANGGAN N8P1.jpg", "ABANGGAN N8P2.jpg"], overallRating: 5.0, ratingCount: 68,
+        comments: [{author: "Nadia V.", date: "5 days ago", rating: 5, text: "SO HOT!"}]
+	    },
+    9: {
+        name: "Kai Hakero", age: "22", height: "5'10\" (178 cm)", job: "Student / Bookstore Enthusiast", price: "$130",
+        desc: "A stylish, book-loving young adult who enjoys comics and literature, often exploring bookstores for new reads.",
+        photos: ["ANGEL N9P1.jpg", "ANGEL N9P2.jpg"], overallRating: 4.6, ratingCount: 72,
+        comments: [{author: "Emma G.", date: "6 days ago", rating: 5, text: "Art perfection!"}]
+    },
+    10: {
+        name: "Luca Moreno", age: "24", height: "6'0\" (185 cm)", job: "Outdoor Enthusiast / Surfer", price: "$180",
+        desc: "Always ready for new experiences and ocean vibes.",
+        photos: ["ANGEL N10P1.jpg", "ANGEL N10P2.jpg"], overallRating: 4.9, ratingCount: 112,
+        comments: [{author: "Maya J.", date: "2 days ago", rating: 5, text: "Gorgeous photos!"}]
+    },
+    11: {
+        name: "Luke Tan", age: "26", height: "5'11\" (180 cm)", job: "Graphic Designer", price: "$145",
+        desc: "He’s passionate about badminton, often spending weekends on the court perfecting his game.",
+        photos: ["TULINAO N11P1.jpg", "TULINAO N11P2.jpg"], overallRating: 4.8, ratingCount: 68,
+        comments: [{author: "Nadia V.", date: "5 days ago", rating: 5, text: "LOVING IT!"}]
+	},
+    12: {
+        name: "Caden Yan", age: "28", height: "6'0\" (185 cm)", job: "Marketing Associate", price: "$150",
+        desc: "His dedication to fitness shows his discipline and determination in all aspects of life..",
+        photos: ["TULINAO N12P1.jpg", "TULINAO N12P2.jpg"], overallRating: 4.8, ratingCount: 68,
+        comments: [{author: "Nadia V.", date: "5 days ago", rating: 5, text: "Love that Posture!"}]
+    }
+};
+
+        // Services data with hand-drawn style SVG icons (FULL VERSION)
+        const services = [
+            {
+                id: 1,
+                name: "Romantic Dinner",
+                price: 50,
+                icon: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M25 25C25 22.2386 27.2386 20 30 20H50C52.7614 20 55 22.2386 55 25V45C55 47.7614 52.7614 50 50 50H30C27.2386 50 25 47.7614 25 45V25Z" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M32 20V15C32 12.2386 34.2386 10 37 10C39.7614 10 42 12.2386 42 15V20" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="37" cy="55" r="8" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+                    <path d="M37 55V65" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 2,
+                name: "Watch Movie",
+                price: 30,
+                icon: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="15" y="25" width="50" height="35" rx="5" stroke="#1a1a1a" stroke-width="3"/>
+                    <circle cx="25" cy="35" r="3" fill="#1a1a1a"/>
+                    <circle cx="55" cy="35" r="3" fill="#1a1a1a"/>
+                    <path d="M35 25L35 55" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M25 45L55 45" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="40" cy="42" r="2" fill="#1a1a1a"/>
+                </svg>`
+            },
+            {
+                id: 3,
+                name: "Study Together",
+                price: 25,
+                icon: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 30L40 20L60 30V50C60 55 55 60 50 60H30C25 60 20 55 20 50V30Z" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+                    <rect x="25" y="35" width="15" height="20" rx="2" stroke="#1a1a1a" stroke-width="3"/>
+                    <rect x="45" y="35" width="15" height="20" rx="2" stroke="#1a1a1a" stroke-width="3"/>
+                    <circle cx="32.5" cy="42" r="2" fill="#1a1a1a"/>
+                    <circle cx="52.5" cy="42" r="2" fill="#1a1a1a"/>
+                </svg>`
+            },
+            {
+                id: 4,
+                name: "Comic-Con",
+                price: 60,
+                icon: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M25 25C25 20 28 17 33 17H47C52 17 55 20 55 25V45C55 50 52 53 47 53H33C28 53 25 50 25 45V25Z" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M35 25L35 35" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M45 25L45 35" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="30" cy="42" r="4" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+                    <circle cx="50" cy="42" r="4" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+                    <path d="M38 48L42 48" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 5,
+                name: "Concert",
+                price: 70,
+                icon: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="25" width="40" height="30" rx="5" stroke="#1a1a1a" stroke-width="3"/>
+                    <path d="M30 30L30 50" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M50 30L50 50" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="40" cy="38" r="6" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+                    <path d="M35 55L45 55" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="25" cy="20" r="3" fill="#1a1a1a"/>
+                    <circle cx="55" cy="20" r="3" fill="#1a1a1a"/>
+                </svg>`
+            },
+            {
+                id: 6,
+                name: "Hiking",
+                price: 45,
+                icon: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 60L40 40L60 60" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M25 50L35 40L55 55" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="30" cy="25" r="8" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+                    <circle cx="50" cy="25" r="8" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+                    <path d="M25 35L35 35" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M45 35L55 35" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+                </svg>`
+            }
+        ];
+
+        // NAVIGATION FUNCTIONS
+        const accTab = document.getElementById("accountTab");
+        const accDrop = document.getElementById("accountDropdown");
+        const logModal = document.getElementById("logoutModal");
+
+        accTab.onclick = (e) => {
+            e.stopPropagation();
+            accDrop.style.display = accDrop.style.display === "block" ? "none" : "block";
+        };
+
+        document.getElementById("logoutBtnSmall").onclick = () => {
+            accDrop.style.display = "none";
+            logModal.style.display = "flex";
+        };
+
+        function closeLogout() { 
+            logModal.style.display = "none"; 
+        }
+
+        // FULL PROFILE MODAL FUNCTIONS
+        function openCartModal(profileId) {
+            currentProfile = profileId;
+            const profile = profiles[profileId];
+            
+            // Fill user info
+            document.getElementById("userName").textContent = profile.name;
+            document.getElementById("userAge").textContent = profile.age;
+            document.getElementById("userHeight").textContent = profile.height;
+            document.getElementById("userJob").textContent = profile.job;
+            document.getElementById("userPrice").textContent = profile.price;
+            document.getElementById("userDesc").textContent = profile.desc;
+            
+            // Set overall rating
+            document.getElementById("ratingText").textContent = `${profile.overallRating.toFixed(1)} (${profile.ratingCount} reviews)`;
+            
+            // Load comments
+            loadComments(profile.comments);
+            
+            // Load photos
+            loadPhotoCarousel(profile.photos);
+            
+            document.getElementById("cartModal").style.display = "flex";
+        }
+
+function openServicesModal() {
+    document.getElementById("cartModal").style.display = "none";
+    loadServices();
+    initCalendar(); // Initialize calendar
+    document.getElementById("servicesModal").style.display = "flex";
+    selectedServices = [];
+    updateSummary();
+}
+
+ function closeServicesModal() {
+    document.getElementById("servicesModal").style.display = "none";
+    selectedDate = null; // Reset selected date
+    currentDate = new Date(); // Reset to current month
+}
+
+        function loadServices() {
+            const container = document.getElementById("servicesGrid");
+            container.innerHTML = "";
+            
+            services.forEach(service => {
+                const serviceCard = document.createElement("div");
+                serviceCard.className = "service-card";
+                serviceCard.dataset.serviceId = service.id;
+                serviceCard.innerHTML = `
+                    <div class="service-icon">${service.icon}</div>
+                    <div class="service-name">${service.name}</div>
+                    <div class="service-price">$${service.price}</div>
+                `;
+                serviceCard.onclick = () => toggleService(service.id);
+                container.appendChild(serviceCard);
+            });
+        }
+
+		function toggleService(serviceId) {
+			// If this service is already selected, do nothing (keep it selected)
+			if (selectedServices.includes(serviceId)) {
+				return;
+			}
+			
+			// If another service is already selected, remove it first
+			if (selectedServices.length > 0) {
+				const previousServiceId = selectedServices[0];
+				selectedServices = []; // Clear the array
+				// Update previous service display
+				document.querySelector(`[data-service-id="${previousServiceId}"]`)?.classList.remove('selected');
+			}
+			
+			// Select the new service
+			selectedServices = [serviceId];
+			updateServicesDisplay();
+			updateSummary();
+		}
+
+		function updateServicesDisplay() {
+			document.querySelectorAll('.service-card').forEach(card => {
+				const serviceId = parseInt(card.dataset.serviceId);
+				if (selectedServices.includes(serviceId)) {
+					card.classList.add('selected');
+				} else {
+					card.classList.remove('selected');
+				}
+			});
+		}
+
+        function updateSummary() {
+            const summary = document.getElementById("servicesSummary");
+            const selectedList = document.getElementById("selectedServicesList");
+            const totalPriceEl = document.getElementById("totalPrice");
+            
+            if (selectedServices.length === 0) {
+                summary.style.display = "none";
+                return;
+            }
+            
+            summary.style.display = "block";
+            selectedList.innerHTML = "";
+            
+            let total = 0;
+            selectedServices.forEach(serviceId => {
+                const service = services.find(s => s.id === serviceId);
+                if (service) {
+                    total += service.price;
+                    const badge = document.createElement("div");
+                    badge.className = "selected-item";
+                    badge.textContent = `${service.name} ($${service.price})`;
+                    selectedList.appendChild(badge);
+                }
+            });
+            
+            totalPriceEl.textContent = `$${total}`;
+        }
+
+		function confirmBooking() {
+			if (selectedServices.length === 0) {
+				alert("Please select one service!");
+				return;
+			}
+			if (!selectedDate) {
+				alert("Please select a date!");
+				return;
+			}
+			
+			const serviceId = selectedServices[0]; // Only one service
+			const service = services.find(s => s.id === serviceId);
+			const total = service.price;
+			
+			const profile = profiles[currentProfile];
+			alert(`🎉 Booking confirmed for ${profile.name}!\n\n 📅 Date: ${getFormattedSelectedDate()}\n 📋 Service: ${service.name}\n 💰 Total: $${total}\n`);
+			closeServicesModal();
+		}
+
+        function loadComments(comments) {
+            const container = document.getElementById("commentsList");
+            container.innerHTML = "";
+            
+            comments.forEach(comment => {
+                const commentEl = document.createElement("div");
+                commentEl.className = "comment";
+                commentEl.innerHTML = `
+                    <div class="comment-avatar">${comment.author.charAt(0).toUpperCase()}</div>
+                    <div class="comment-content">
+                        <div class="comment-header">
+                            <div class="comment-author">${comment.author}</div>
+                            <div class="comment-date">${comment.date}</div>
+                        </div>
+                        <div class="star-rating" style="justify-content: flex-start;">
+                            ${Array(5).fill(0).map((_, i) => 
+                                i < comment.rating ? '<span class="star filled">★</span>' : '<span class="star">★</span>'
+                            ).join('')}
+                        </div>
+                        <div class="comment-text">${comment.text}</div>
+                    </div>
+                `;
+                container.appendChild(commentEl);
+            });
+        }
+
+        function loadPhotoCarousel(photos) {
+            const container = document.getElementById("carouselImages");
+            const indicators = document.getElementById("indicators");
+            
+            // Clear existing
+            container.innerHTML = "";
+            indicators.innerHTML = "";
+            
+            // Add images
+            photos.forEach((photoSrc, index) => {
+                const img = document.createElement("img");
+                img.src = photoSrc;
+                img.alt = "Photo " + (index + 1);
+                if (index === 0) img.classList.add("active");
+                container.appendChild(img);
+                
+                // Add indicators
+                const indicator = document.createElement("div");
+                indicator.className = "indicator" + (index === 0 ? " active" : "");
+                indicator.onclick = () => goToPhoto(index);
+                indicators.appendChild(indicator);
+            });
+        }
+
+        function changePhoto(direction) {
+            const images = document.querySelectorAll("#carouselImages img");
+            const indicators = document.querySelectorAll(".indicator");
+            
+            currentPhotoIndex += direction;
+            if (currentPhotoIndex < 0) currentPhotoIndex = images.length - 1;
+            if (currentPhotoIndex >= images.length) currentPhotoIndex = 0;
+            
+            images.forEach((img, i) => {
+                img.classList.toggle("active", i === currentPhotoIndex);
+            });
+            
+            indicators.forEach((ind, i) => {
+                ind.classList.toggle("active", i === currentPhotoIndex);
+            });
+        }
+
+        function goToPhoto(index) {
+            currentPhotoIndex = index;
+            changePhoto(0); // Trigger update without changing index
+        }
+
+        function closeCartModal() {
+            document.getElementById("cartModal").style.display = "none";
+        }
+		
+		// CALENDAR VARIABLES & FUNCTIONS
+let currentDate = new Date();
+let selectedDate = null;
+
+function initCalendar() {
+    generateCalendar(currentDate);
+}
+
+function generateCalendar(date) {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    
+    // Update title
+    document.getElementById('calendarTitle').textContent = date.toLocaleDateString('en-US', { 
+        year: 'numeric', 
+        month: 'long' 
+    });
+    
+    // Clear grid
+    const grid = document.getElementById('calendarGrid');
+    grid.innerHTML = '';
+    
+    // Add day headers
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    days.forEach(day => {
+        const header = document.createElement('div');
+        header.className = 'day-header';
+        header.textContent = day;
+        grid.appendChild(header);
+    });
+    
+    // Get first day of month
+    const firstDay = new Date(year, month, 1);
+    const lastDay = new Date(year, month + 1, 0);
+    const startDate = new Date(firstDay);
+    startDate.setDate(startDate.getDate() - firstDay.getDay());
+    
+    // Generate days
+for (let i = 0; i < firstDay.getDay(); i++) {
+    const emptyCell = document.createElement('div');
+    emptyCell.className = 'day-cell';
+    emptyCell.style.visibility = 'hidden';
+    grid.appendChild(emptyCell);
+}
+
+for (let i = 1; i <= lastDay.getDate(); i++) {
+    const dayDate = new Date(year, month, i);
+
+    const dayCell = document.createElement('div');
+    dayCell.className = 'day-cell';
+    dayCell.textContent = i;
+
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    if (dayDate < today) {
+        dayCell.classList.add('not-valid');
+    } else {
+        dayCell.dataset.date = dayDate.toISOString();
+        dayCell.onclick = () => selectDate(dayDate);
+    }
+
+    if (isSameDay(dayDate, new Date())) {
+        dayCell.classList.add('today');
+    }
+
+    grid.appendChild(dayCell);
+}
+
+
+
+
+
+    
+    // Update selected date display
+    updateSelectedDateDisplay();
+}
+
+function previousMonth() {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    generateCalendar(currentDate);
+}
+
+function nextMonth() {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    generateCalendar(currentDate);
+}
+
+function selectDate(date) {
+    selectedDate = date;
+
+    document.querySelectorAll('.day-cell').forEach(cell => {
+        cell.classList.remove('selected');
+
+        if (cell.dataset.date) {
+            const cellDate = new Date(cell.dataset.date);
+            if (isSameDay(cellDate, date)) {
+                cell.classList.add('selected');
+            }
+        }
+    });
+
+    updateSelectedDateDisplay();
+}
+
+function updateSelectedDateDisplay() {
+    const display = document.getElementById('selectedDateDisplay');
+    if (selectedDate) {
+        display.textContent = `Selected: ${selectedDate.toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        })}`;
+        display.classList.remove('empty');
+    } else {
+        display.textContent = 'Select a date for your booking';
+        display.classList.add('empty');
+    }
+}
+
+function isSameDay(date1, date2) {
+    return date1.getFullYear() === date2.getFullYear() &&
+           date1.getMonth() === date2.getMonth() &&
+           date1.getDate() === date2.getDate();
+}
+
+// HELPER FUNCTION - Add to confirmBooking()
+function getFormattedSelectedDate() {
+    return selectedDate ? selectedDate.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    }) : 'No date selected';
+}
+
+        // Global click handlers
+        window.onclick = function(event) {
+            const cartModal = document.getElementById("cartModal");
+            const servicesModal = document.getElementById("servicesModal");
+            const accDrop = document.getElementById("accountDropdown");
+            const logModal = document.getElementById("logoutModal");
+            
+            if (event.target === cartModal) {
+                closeCartModal();
+            }
+            if (event.target === servicesModal) {
+                closeServicesModal();
+            }
+            if (event.target === logModal) {
+                closeLogout();
+            }
+            if (!accDrop.contains(event.target) && event.target !== accTab) {
+                accDrop.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>

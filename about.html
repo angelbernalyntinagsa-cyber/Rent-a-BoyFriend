@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>About</title>
+
+<style>
+
+@font-face {
+  font-family: 'April';
+  src: url('April.ttf') format('truetype');
+}
+
+
+body {
+    background-color: #d1dee6;
+   font-family: 'April', Calibri, sans-serif;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+/* _____________________NAVIGATION_____________________ */
+
+
+.navtab ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #183350;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+}
+
+.navtab li {
+    float: right;
+}
+
+.navtab li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.navtab li a:hover {
+    background-color: pink;
+}
+
+.navtab .active {
+    background-color: #912649;
+}
+
+.navtab .out {
+    background-color: #406093;
+}
+
+.account-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 10px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    padding: 10px;
+    min-width: 180px;
+    z-index: 1000;
+}
+.account-dropdown .account-name {
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.account-dropdown button {
+    width: 100%;
+    padding: 8px;
+    background-color: #912649;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.account-dropdown button:hover {
+    background-color: #9d3e5d;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+.modal.show {
+    display: flex;
+}
+.modal-content {
+    position: relative;
+    width: 350px;
+    max-width: 90%;
+    border-radius: 10px;
+    background-color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+.modal-content button {
+    cursor: pointer;
+}
+
+/* ______________________CONTENT______________________ */
+
+.content {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 40px;
+  background-color: #63acd5;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  font-family: 'April', Calibri, sans-serif;
+  line-height: 1.7;
+  color: #333;
+}
+
+.content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #183350;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.content p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 30px 20px;
+  }
+
+  .content h1 {
+    font-size: 2rem;
+  }
+
+  .content p {
+    font-size: 1rem;
+  }
+}
+
+</style>
+
+</HEAD>
+
+<body>
+
+<!-------------------------NAVIGATION ------------------------->
+<div class="navtab">
+<ul>
+	<li><a class="out">Account</a></li>
+    <li><a href="Contact.html">Contact</a></li>
+	<li><a href="FAQ.html">FAQs</a></li>
+	<li><a class="active" href="About.html">About</a></li>
+	<li><a href="catalog.html">Catalog</a></li>
+	<li><a href="home.html">Home</a></li>
+</ul>
+</div>
+
+<!-------------------------ACCOUNT ------------------------->
+<div id="accountDropdown" class="account-dropdown">
+  <div class="account-name">Danica Abanggan</div>
+  <button id="logoutBtnSmall">Log Out</button>
+</div>
+
+<div id="logoutModal" class="modal">
+  <div class="modal-content">
+    <div style="font-size:20px;font-weight:bold;margin:20px 0;">Are you sure you want to log out?</div>
+    <div style="display:flex;justify-content:space-around;margin-bottom:20px;">
+      <button id="confirmLogoutBtn" style="padding:10px 20px;background-color:#912649;color:white;border:none;border-radius:5px;">Yes</button>
+      <button id="cancelLogoutBtn" style="padding:10px 20px;background-color:#ccc;color:#333;border:none;border-radius:5px;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!------------------------- CONTENT ------------------------->
+<div class="content">
+
+<h1>About This Website</h1>
+<p>Welcome to Rent a Boy Friend! Here, you can “rent a boy friend” — but don’t worry, it’s all about spending quality time together. From dinners and study session to hikes and events, our service is about fun, platonic romantic experiences.
+
+All interactions are safe, respectful, and boundary-focused. Think of us as your companion for memorable outings, with a touch of charm and no strings attached.<p>
+
+</div>
+
+<script>
+const accountTab = document.querySelector(".navtab .out");
+const accountDropdown = document.getElementById("accountDropdown");
+const logoutBtnSmall = document.getElementById("logoutBtnSmall");
+const logoutModal = document.getElementById("logoutModal");
+const confirmLogoutBtn = document.getElementById("confirmLogoutBtn");
+const cancelLogoutBtn = document.getElementById("cancelLogoutBtn");
+
+accountTab.addEventListener("click", (e) => {
+    e.stopPropagation();
+    accountDropdown.style.display = accountDropdown.style.display === "block" ? "none" : "block";
+});
+
+logoutBtnSmall.addEventListener("click", () => {
+    accountDropdown.style.display = "none";
+    logoutModal.classList.add("show");
+});
+
+confirmLogoutBtn.addEventListener("click", () => {
+    window.location.href = "index.html"; });
+cancelLogoutBtn.addEventListener("click", () => {
+    logoutModal.classList.remove("show");
+});
+
+window.addEventListener("click", (e) => {
+    if (e.target === logoutModal) {
+        logoutModal.classList.remove("show");
+    }
+});
+
+document.addEventListener("click", (e) => {
+    if (!accountDropdown.contains(e.target) && e.target !== accountTab) {
+        accountDropdown.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>

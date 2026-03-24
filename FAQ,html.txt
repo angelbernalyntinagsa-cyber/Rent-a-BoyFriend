@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>FAQs</title>
+
+<style>
+
+
+body {
+	background-color: #ed7e93 ;
+	font-family: Calibri;
+}
+
+
+
+
+
+/* ______________________NAVIGATION______________________ */
+
+
+.navtab ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #9d3e5d;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+}
+
+.navtab li {
+    float: right;
+}
+
+.navtab li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 16px;
+    color: WHITE;
+}
+
+.navtab li a:hover {
+    background-color: PINK;
+}
+
+.navtab .active {
+    background-color: #912649;
+}
+
+/* ______________________CONTENT______________________ */
+
+.faq {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 40px;
+  background-color: #FFD5D5;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.faq h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.faq-item {
+  margin-bottom: 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 15px;
+  background-color: #BE5985;
+  border-radius: 8px;
+  list-style: none;
+}
+
+.faq-item summary:hover {
+  background-color: #F72C5B;
+}
+
+.faq-item[open] summary {
+  background-color: #DA7297;
+}
+
+.faq-answer {
+  padding: 15px;
+  line-height: 1.6;
+  background-color: #DA7297;
+  border-radius: 0 0 8px 8px;
+  margin-top: 5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-------------------------NAVIGATION ------------------------->
+<div class="navtab">
+<ul>
+	<li><a href="Contact.html">Contact</a></li>
+	<li><a class="active" href="FAQ.html">FAQs</a></li>
+	<li><a href="About.html">About</a></li>
+	<li><a href="catalog.html">Catalog</a></li>
+	<li><a href="home.html">Home</a></li>
+
+
+
+</ul>
+
+
+</div>
+
+<!------------------------- CONTENT ------------------------->
+
+<div class="faq">
+  <h2>Frequently Asked Questions</h2>
+
+  <details class="faq-item">
+    <summary class="faq-question">What is the purpose of this website?</summary>
+    <div class="faq-answer">
+      <p>This website documents my journey in web design, from my first experiments to advanced projects. It’s a space to showcase growth, experimentation, and creative problem-solving, not just a portfolio of finished work.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary class="faq-question">Who is this website for?</summary>
+    <div class="faq-answer">
+      <p>Whether you’re a fellow learner, a potential collaborator, or someone interested in web design, this site offers insights into the process of learning and creating web projects.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary class="faq-question">What kind of projects are included?</summary>
+    <div class="faq-answer">
+      <p>The site includes early HTML/CSS experiments, interactive and responsive design projects, and final polished works. Each project highlights challenges, solutions, and lessons learned.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary class="faq-question">Can I use these projects as references for my own learning?</summary>
+    <div class="faq-answer">
+      <p>Absolutely! This website is meant to inspire and guide others in their own web design journey. Feel free to learn from the process, techniques, and ideas shared here.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary class="faq-question">How often is the website updated?</summary>
+    <div class="faq-answer">
+      <p>The website is updated whenever I complete a new project or learn something significant in web design. This way, it continuously reflects my growth and experimentation.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary class="faq-question">Can I contact you for collaboration or questions?</summary>
+    <div class="faq-answer">
+      <p>Yes! You can reach out through the contact section to discuss collaboration, feedback, or questions about the projects and techniques shared here.</p>
+    </div>
+  </details>
+</div>
+
+</body>
+
+
+
+
+
+</html>
